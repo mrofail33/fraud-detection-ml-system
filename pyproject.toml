@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "fraud-detection-ml-system"
 version = "1.0.0"
-description = "Straightforward internship portfolio project for credit card fraud detection."
+description = "Credit card fraud detection with training-only model selection and a prediction API."
 requires-python = ">=3.10"
 dependencies = [
     "pandas>=2.0",

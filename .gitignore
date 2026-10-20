@@ -14,3 +14,6 @@ outputs/
 
 .DS_Store
 .env
+
+docs/verification/**/models/
+docs/verification/**/plots/

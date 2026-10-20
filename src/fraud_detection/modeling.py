@@ -77,11 +77,16 @@ def build_models(random_state: int = DEFAULT_RANDOM_STATE) -> dict[str, Pipeline
     }
 
 
-def train_and_evaluate_models(X_train, X_test, y_train, y_test, random_state: int):
+def train_and_evaluate_models(
+    X_train, X_test, y_train, y_test, random_state: int,
+    model_names: list[str] | None = None,
+):
     results = []
     trained_models = {}
 
     for model_name, pipeline in build_models(random_state).items():
+        if model_names is not None and model_name not in model_names:
+            continue
         pipeline.fit(X_train, y_train)
         y_pred = pipeline.predict(X_test)
         y_score = get_positive_class_scores(pipeline, X_test)
