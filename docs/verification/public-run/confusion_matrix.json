@@ -1,0 +1,17 @@
+{
+  "model": "Random Forest",
+  "test_rows": 56962,
+  "test_fraud_rows": 98,
+  "confusion_matrix": {
+    "tn": 56826,
+    "fp": 38,
+    "fn": 14,
+    "tp": 84
+  },
+  "baseline_confusion_matrix": {
+    "tn": 56864,
+    "fp": 0,
+    "fn": 98,
+    "tp": 0
+  }
+}
