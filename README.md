@@ -4,6 +4,26 @@
 
 A reusable scikit-learn pipeline for imbalanced credit-card fraud detection, with a prediction API, evaluation artifacts, and automated tests.
 
+## Results
+
+On the full public dataset (284,807 transactions, 492 frauds), with the model chosen by training-only cross-validation and scored once on a held-out 20%:
+
+| On 56,962 held-out transactions (98 frauds) | Random Forest | Always "legitimate" |
+| --- | --- | --- |
+| Frauds caught | **84 of 98** (recall 0.857) | 0 of 98 |
+| False alarms | 38 (precision 0.689) | 0 |
+| F1 / ROC-AUC | 0.764 / 0.981 | 0 / 0.5 |
+| Accuracy | 99.91% | **99.83%** |
+
+The baseline's accuracy is the point: it is almost as "accurate" while catching nothing, so this project reports recall, precision and error counts instead. Confusion matrix:
+
+| | Predicted legitimate | Predicted fraud |
+| --- | --- | --- |
+| **Actually legitimate** | 56,826 | 38 |
+| **Actually fraud** | 14 | 84 |
+
+Evidence and the exact command: [verification results](docs/verification-results.md).
+
 ## Evaluation workflow
 
 1. Load CSV/OpenML data, or a clearly labeled synthetic demo dataset.
@@ -20,8 +40,7 @@ Median imputation and scaling are fitted inside model pipelines. A regression te
 ```bash
 python -m venv .venv
 # Activate .venv for your shell.
-pip install -r requirements.txt
-pip install -e .
+pip install -e ".[dev]"    # includes httpx, which the API tests need
 python -m fraud_detection.train --use-sample
 pytest -q
 uvicorn fraud_detection.api:app --reload
@@ -50,3 +69,14 @@ Accuracy alone is misleading when almost every transaction is legitimate. The fi
 ## Packaging
 
 Reusable modules live in `src/fraud_detection/`, tests in `tests/`, and CI in `.github/workflows/ci.yml`. The repository includes a Dockerfile and FastAPI prediction wrapper. Use only trusted saved-model files; joblib artifacts can execute code when loaded.
+
+## Limitations
+
+- One public dataset from 2013 European cardholders, with 28 anonymized PCA features. Results say nothing about other card portfolios or about features a real issuer would have.
+- One fixed split and one random seed. Recall on 98 test frauds moves by about one point per fraud, so treat the numbers as approximate.
+- Default decision threshold (0.5). No cost-weighted threshold tuning: a real system would trade the 14 misses against the 38 false alarms explicitly.
+- The API is a demo wrapper, not a production fraud decision system, and loads joblib files that must be trusted.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
