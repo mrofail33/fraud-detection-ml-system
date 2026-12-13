@@ -74,7 +74,7 @@ Reusable modules live in `src/fraud_detection/`, tests in `tests/`, and CI in `.
 
 - One public dataset from 2013 European cardholders, with 28 anonymized PCA features. Results say nothing about other card portfolios or about features a real issuer would have.
 - One fixed split and one random seed. Recall on 98 test frauds moves by about one point per fraud, so treat the numbers as approximate.
-- Default decision threshold (0.5). No cost-weighted threshold tuning: a real system would trade the 14 misses against the 38 false alarms explicitly.
+- Default decision threshold (0.5). No cost-weighted threshold tuning: the default stays 0.5, and a descriptive sweep in [`docs/threshold-sweep.md`](docs/threshold-sweep.md) shows the tradeoff (at 0.8: 7 false alarms and 22 misses; at 0.35: 90 false alarms and 11 misses). A real system would set it from the cost of each.
 - The API is a demo wrapper, not a production fraud decision system, and loads joblib files that must be trusted.
 
 ## License
