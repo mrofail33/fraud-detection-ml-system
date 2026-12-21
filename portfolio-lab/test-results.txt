@@ -1,0 +1,9 @@
+test_conflicts (test_lab.Tests.test_conflicts) ... ok
+test_eval (test_lab.Tests.test_eval) ... ok
+test_invalid (test_lab.Tests.test_invalid) ... ok
+test_replay (test_lab.Tests.test_replay) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.029s
+
+OK
