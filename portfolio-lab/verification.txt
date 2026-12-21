@@ -1,0 +1,16 @@
+test_conflicts (test_lab.Tests.test_conflicts) ... ok
+test_eval (test_lab.Tests.test_eval) ... ok
+test_invalid (test_lab.Tests.test_invalid) ... ok
+test_replay (test_lab.Tests.test_replay) ... ok
+test_balance (test_replay.Restart.test_balance) ... ok
+test_changed (test_replay.Restart.test_changed) ... ok
+test_duplicate_clearing (test_replay.Restart.test_duplicate_clearing) ... ok
+test_final (test_replay.Restart.test_final) ... ok
+test_interval (test_replay.Restart.test_interval) ... ok
+test_reconcile (test_replay.Restart.test_reconcile) ... ok
+test_resume (test_replay.Restart.test_resume) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.154s
+
+OK

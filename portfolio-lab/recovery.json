@@ -1,0 +1,38 @@
+{
+  "rows_before_restart": 900,
+  "final_rows": 1800,
+  "checkpoints": 6,
+  "synthetic_exceptions": [
+    [
+      9,
+      "missing clearing"
+    ],
+    [
+      15,
+      "amount mismatch"
+    ],
+    [
+      2001,
+      "missing execution"
+    ]
+  ],
+  "simulated_model": {
+    "train": 1260,
+    "holdout": 540,
+    "precision": 0.2796208530805687,
+    "recall": 0.8082191780821918,
+    "average_precision": 0.49899298421037613,
+    "base_rate": 0.13518518518518519,
+    "amount_mean_shift_pct": 8.181090268203324
+  },
+  "previous_public_test_set": {
+    "recall_95": [
+      0.7744,
+      0.913
+    ],
+    "precision_95": [
+      0.6017,
+      0.7639
+    ]
+  }
+}
