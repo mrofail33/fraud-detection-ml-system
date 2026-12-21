@@ -22,3 +22,19 @@ jobs:
         run: python -m fraud_detection.train --use-sample --output-dir outputs_smoke
       - name: Check FastAPI app import
         run: python -c "from fraud_detection.api import app; print(app.title)"
+
+  portfolio-lab:
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r portfolio-lab/requirements.txt
+      - run: python -m unittest discover -v
+        working-directory: portfolio-lab
